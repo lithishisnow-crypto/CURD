@@ -38,7 +38,7 @@ from .models import Student
 admin.site.register(Student)
 
 ## OUTPUT
-<img width="1127" height="605" alt="Screenshot 2026-12-04 201645" src="https://github.com/user-attachments/assets/9629a446-fbf7-4bf0-986c-89eef4c82c7d" />
+
 <img width="1917" height="627" alt="Screenshot 2026-12-05 102337" src="https://github.com/user-attachments/assets/8a0a466d-9eb8-48f3-9ffa-7631ec6e65a4" />
 
 
