@@ -18,28 +18,78 @@ To develop a Django-based web application that performs CRUD (Create, Read, Upda
 10. Run the Django development server and perform all CRUD operations through the web browser.
 
 ## PROGRAM
-models.py
+from django.db import models
+
 class Student(models.Model):
     name = models.CharField(max_length=100)
-    age = models.IntegerField()
-    emailid = models.EmailField(default="unknown@example.com")
-    marks = models.FloatField(default=0.0)
-    gender = models.CharField(max_length=10, default="Unknown")
-    rollno = models.CharField(max_length=20, unique=True, null=True, blank=True)
+    email = models.EmailField()
 
     def __str__(self):
         return self.name
-  
-admin.py
-
-from django.contrib import admin
+from django.shortcuts import render, redirect, get_object_or_404
 from .models import Student
 
-admin.site.register(Student)
+def home(request):
+    students = Student.objects.all()
+    return render(request, 'home.html', {'students': students})
+
+def add(request):
+    if request.method == 'POST':
+        name = request.POST['name']
+        email = request.POST['email']
+
+        Student.objects.create(name=name, email=email)
+
+        return redirect('home')
+
+    return redirect('home')
+
+def update(request, id):
+    student = get_object_or_404(Student, id=id)
+
+    if request.method == 'POST':
+        student.name = request.POST['name']
+        student.email = request.POST['email']
+        student.save()
+
+        return redirect('home')
+
+    return render(request, 'home.html', {'students': Student.objects.all(), 'edit_student': student})
+
+def delete(request, id):
+    student = get_object_or_404(Student, id=id)
+    student.delete()
+
+    return redirect('home')
+
+    from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.home, name='home'),
+    path('add/', views.add, name='add'),
+    path('update/<int:id>/', views.update, name='update'),
+    path('delete/<int:id>/', views.delete, name='delete'),
+]
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('app.urls')),
+]
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'app',
+]
 
 ## OUTPUT
-
-<img width="1917" height="627" alt="Screenshot 2026-12-05 102337" src="https://github.com/user-attachments/assets/8a0a466d-9eb8-48f3-9ffa-7631ec6e65a4" />
+<img width="1715" height="917" alt="image" src="https://github.com/user-attachments/assets/1f24ff11-8b78-401d-8e24-20fb11833a0e" />
 
 
 
